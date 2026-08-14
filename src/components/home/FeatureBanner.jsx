@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 export const FeatureBanner = ({ onSelectCategory }) => {
   return (
     <section className="my-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto relative rounded-none overflow-hidden bg-[#E8E4DD] border border-[#D5D1C7] grid grid-cols-1 md:grid-cols-2 items-center min-h-[380px]">
+      <div className="max-w-6xl mx-auto relative rounded-none overflow-hidden bg-[#E8E4DD] border border-[#D5D1C7] grid grid-cols-1 md:grid-cols-2 items-center min-h-[380px] ">
         
         {/* Left Text Box */}
         <div className="p-8 sm:p-12 space-y-4 z-10">

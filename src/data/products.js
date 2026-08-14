@@ -33,14 +33,17 @@ export const products = [
       "Wash Care: Gentle Hand Wash / Dry Clean Recommended"
     ],
     shippingInfo: "Free Shipping on orders above ₹1,999. Orders dispatched within 24 hours via Air Courier. Easy 15-day exchanges.",
-    manufacturer: "Hamptons Fine Line Luxury Apparel Pvt Ltd, Plot No 42, Sector 18, Udyog Vihar, Gurugram, Haryana 122008",
+    manufacturer: "Artemis Fine Line Luxury Apparel Pvt Ltd, Plot No 42, Sector 18, Udyog Vihar, Gurugram, Haryana 122008",
     name: "Rewind Rhythm Cotton Regular Fit Pink Striped Embroidered Shirt",
     primaryImage: "/assets/products/rewind-rhythm-pink-primary.jpg",
     secondaryImage: "/assets/products/rewind-rhythm-pink-secondary.jpg",
     badge: "19.47% OFF"
   },
+
+  /*--bottom wear--*/   
+
   {
-    id: "cresta-brown-pant",
+    id: "B.1",
     title: "Cresta Textured Regular Fit Brown Pants",
     category: "bottom-wear",
     price: 1610,
@@ -54,8 +57,8 @@ export const products = [
     rating: 4.8,
     reviewCount: 29,
     images: [
-      "/assets/products/cresta-brown-pant-primary.jpg",
-      "/assets/products/cresta-brown-pant-secondary.jpg"
+      "/media/B.2.webp",
+      "/media/B.2.1.webp"
     ],
     sizes: [
       "S",
@@ -72,14 +75,14 @@ export const products = [
       "Waistband: Internal Grip Tape with Adjustable Tabs"
     ],
     shippingInfo: "Dispatched within 24 hours. Express air courier tracking included.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Cresta Textured Regular Fit Brown Pants",
-    primaryImage: "/assets/products/cresta-brown-pant-primary.jpg",
-    secondaryImage: "/assets/products/cresta-brown-pant-secondary.jpg",
+    primaryImage: "/media/B.2.webp",
+    secondaryImage: "/media/B.2.1.webp",
     badge: "19.47% OFF"
   },
   {
-    id: "self-stripe-beige-pant",
+    id: "B.2",
     title: "Self Stripe Double Cloth 100% Cotton Straight Fit Beige Pants",
     category: "bottom-wear",
     price: 1770,
@@ -93,8 +96,8 @@ export const products = [
     rating: 5,
     reviewCount: 42,
     images: [
-      "/assets/products/self-stripe-beige-pant-primary.jpg",
-      "/assets/products/self-stripe-beige-pant-secondary.jpg"
+      "/media/B.1.1.webp",
+      "/media/B.1.webp"
     ],
     sizes: [
       "S",
@@ -110,14 +113,16 @@ export const products = [
       "Side Pockets: Deep welt pockets"
     ],
     shippingInfo: "Free Express Courier Shipping nationwide.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Self Stripe Double Cloth 100% Cotton Straight Fit Beige Pants",
-    primaryImage: "/assets/products/self-stripe-beige-pant-primary.jpg",
-    secondaryImage: "/assets/products/self-stripe-beige-pant-secondary.jpg",
+    primaryImage: "/media/B.1.1.webp",
+    secondaryImage: "/media/B.1.webp",
     badge: "19.47% OFF"
   },
+
+
   {
-    id: "linen-grey-pant",
+    id: "B.3",
     title: "Linen-style 100% Cotton Straight Fit Grey Pants",
     category: "bottom-wear",
     price: 1770,
@@ -131,8 +136,8 @@ export const products = [
     rating: 4.7,
     reviewCount: 19,
     images: [
-      "/assets/products/linen-grey-pant-primary.jpg",
-      "/assets/products/linen-grey-pant-secondary.jpg"
+      "/media/B.3.webp",
+      "/media/B.3.1.webp"
     ],
     sizes: [
       "S",
@@ -148,14 +153,16 @@ export const products = [
       "Inseam: 31 inches"
     ],
     shippingInfo: "Express Air Delivery within 3-5 business days.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Linen-style 100% Cotton Straight Fit Grey Pants",
-    primaryImage: "/assets/products/linen-grey-pant-primary.jpg",
-    secondaryImage: "/assets/products/linen-grey-pant-secondary.jpg",
+    primaryImage: "/media/B.3.webp",
+    secondaryImage: "/media/B.3.1.webp",
     badge: "19.47% OFF"
   },
+
+
   {
-    id: "linen-cream-pant",
+    id: "B.4",
     title: "Linen-style 100% Cotton Straight Fit Cream Pants",
     category: "bottom-wear",
     price: 1770,
@@ -169,8 +176,8 @@ export const products = [
     rating: 4.9,
     reviewCount: 51,
     images: [
-      "/assets/products/linen-cream-pant-primary.jpg",
-      "/assets/products/linen-cream-pant-secondary.jpg"
+      "/media/B.4.webp",
+      "/media/B.4.1.webp"
     ],
     sizes: [
       "S",
@@ -186,12 +193,17 @@ export const products = [
       "Pockets: 2 Front Slant, 2 Rear Welt"
     ],
     shippingInfo: "Ships immediately with tracking.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Linen-style 100% Cotton Straight Fit Cream Pants",
-    primaryImage: "/assets/products/linen-cream-pant-primary.jpg",
-    secondaryImage: "/assets/products/linen-cream-pant-secondary.jpg",
+    primaryImage: "/media/B.4.webp",
+    secondaryImage: "/media/B.4.1.webp",
     badge: "19.47% OFF"
   },
+
+
+
+  /*--top wear--*/
+
   {
     id: "songbird-perch-black",
     title: "Songbird Perch Cotton Regular Fit Black Striped Embroidered Shirt",
@@ -224,7 +236,7 @@ export const products = [
       "Buttons: Genuine Mother-of-Pearl"
     ],
     shippingInfo: "Dispatched within 24 hours.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Songbird Perch Cotton Regular Fit Black Striped Embroidered Shirt",
     primaryImage: "/assets/products/songbird-perch-black-primary.jpg",
     secondaryImage: "/assets/products/songbird-perch-black-secondary.jpg",
@@ -262,7 +274,7 @@ export const products = [
       "Details: Sicilian botanical embroidery"
     ],
     shippingInfo: "Free shipping across India.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Sicilian Vine Cotton Regular Fit White Striped Embroidered Shirt",
     primaryImage: "/assets/products/sicilian-vine-white-primary.jpg",
     secondaryImage: "/assets/products/sicilian-vine-white-secondary.jpg",
@@ -299,7 +311,7 @@ export const products = [
       "Fit: Tailored Regular Fit"
     ],
     shippingInfo: "Express Air Delivery within 3 days.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Playful Wine Cotton Regular Fit Beige Striped Embroidered Shirt",
     primaryImage: "/assets/products/playful-wine-beige-primary.jpg",
     secondaryImage: "/assets/products/playful-wine-beige-secondary.jpg",
@@ -336,7 +348,7 @@ export const products = [
       "Fit: Box Fit (Relaxed Drop Shoulder)"
     ],
     shippingInfo: "Dispatched within 24 hours.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Folklore Garden Cotton Box Fit Beige Embroidered Shirt",
     primaryImage: "/assets/products/folklore-garden-beige-primary.jpg",
     secondaryImage: "/assets/products/folklore-garden-beige-secondary.jpg",
@@ -373,7 +385,7 @@ export const products = [
       "Fit: Boxy Modern Silhouette"
     ],
     shippingInfo: "Express Air Delivery nationwide.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Babu Brown Cotton Box Fit Embroidery Shirt",
     primaryImage: "/assets/products/babu-brown-box-primary.jpg",
     secondaryImage: "/assets/products/babu-brown-box-secondary.jpg",
@@ -410,7 +422,7 @@ export const products = [
       "Fit: Regular Fit"
     ],
     shippingInfo: "Free Shipping across India.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Game Set Match Tennis Cotton Regular Fit Striped Shirt",
     primaryImage: "/assets/products/game-set-match-striped-primary.jpg",
     secondaryImage: "/assets/products/game-set-match-striped-secondary.jpg",
@@ -447,7 +459,7 @@ export const products = [
       "Fit: Tailored Regular Fit"
     ],
     shippingInfo: "Ships within 24 hours.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Ocean Vintage Cotton Regular Fit Blue Embroidered Shirt",
     primaryImage: "/assets/products/ocean-vintage-blue-primary.jpg",
     secondaryImage: "/assets/products/ocean-vintage-blue-secondary.jpg",
@@ -484,7 +496,7 @@ export const products = [
       "Fit: Regular Fit"
     ],
     shippingInfo: "Dispatched within 24 hours.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Classic Fringes Cotton Regular Fit Blue Embroidered Shirt",
     primaryImage: "/assets/products/classic-fringes-blue-primary.jpg",
     secondaryImage: "/assets/products/classic-fringes-blue-secondary.jpg",
@@ -521,10 +533,184 @@ export const products = [
       "Fit: Regular Fit"
     ],
     shippingInfo: "Express Delivery in 3-5 days.",
-    manufacturer: "Hamptons Fine Line Apparel Pvt Ltd",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
     name: "Arctic Reindeer Cotton Regular Fit Pink Embroidered Shirt",
     primaryImage: "/assets/products/arctic-reindeer-pink-primary.jpg",
     secondaryImage: "/assets/products/arctic-reindeer-pink-secondary.jpg",
     badge: "19.47% OFF"
+  },
+  
+/*--cord-set--*/
+
+   {
+    id: "cord.1",
+    title: "Classic Fringes Cotton Regular Fit Blue Co-Ord Set",
+    category: "co-ord-sets",
+    price: 2499,
+    mrp: 2999,
+    discountPercent: 16.67,
+    discountBadge: "16.67% OFF",
+    tagBadge: "NEW ARRIVAL",
+    isEmbroidery: true,
+    section: "NEW ARRIVALS",
+    modelInfo: "Height 6'0\" wearing size L",
+    rating: 4.8,
+    reviewCount: 15,
+    images: [
+      "/media/cord.1.webp",
+      "/media/cord.1.1.webp",
+      "/media/cord.1.2 (2).webp",
+      "/media/cord.1.3 (2).webp",
+      "/media/cord.1.4.webp",
+      "/media/cord.1.5.webp"
+    ],
+    sizes: [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    description: "Sophisticated sky blue co-ord set featuring raw fringe hem detailing and premium cotton fabric.",
+    productInfo: [
+      "Material: 100% Softened Cotton",
+      "Fit: Regular Fit",
+      "Set Includes: Shirt & Matching Pants"
+    ],
+    shippingInfo: "Dispatched within 24 hours.",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
+    name: "Classic Fringes Cotton Regular Fit Blue Co-Ord Set",
+    primaryImage: "/media/cord.1.webp",
+    secondaryImage: "/media/cord.1.1.webp",
+    badge: "16.67% OFF"
+  },
+   
+  {
+    id: "cord.2",
+    title: "Resort Comfort Linen Blend Co-Ord Set",
+    category: "co-ord-sets",
+    price: 2699,
+    mrp: 3299,
+    discountPercent: 18.18,
+    discountBadge: "18.18% OFF",
+    tagBadge: "NEW ARRIVAL",
+    isEmbroidery: false,
+    section: "NEW ARRIVALS",
+    modelInfo: "Height 6'0\" wearing size L",
+    rating: 4.9,
+    reviewCount: 22,
+    images: [
+      "/media/cord.2.webp",
+      "/media/cord.2.1.webp",
+      "/media/cord.2.2.webp",
+      "/media/cord.2.3.webp",
+      "/media/cord.2.4.webp",
+      "/media/cord.2.5.webp",
+    ],
+    sizes: [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    description: "Elevated resort-ready linen blend co-ord set designed for summer getaways and laid-back luxury.",
+    productInfo: [
+      "Material: Premium Linen Cotton Blend",
+      "Fit: Relaxed Fit",
+      "Set Includes: Shirt & Trousers"
+    ],
+    shippingInfo: "Dispatched within 24 hours.",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
+    name: "Resort Comfort Linen Blend Co-Ord Set",
+    primaryImage: "/media/cord.2.webp",
+    secondaryImage: "/media/cord.2.1.webp",
+    badge: "18.18% OFF"
+  },
+  {
+    id: "cord.3",
+    title: "Old Money Striped Linen Co-Ord Set",
+    category: "co-ord-sets",
+    price: 2799,
+    mrp: 3499,
+    discountPercent: 20.00,
+    discountBadge: "20% OFF",
+    tagBadge: "BESTSELLER",
+    isEmbroidery: false,
+    section: "NEW ARRIVALS",
+    modelInfo: "Height 6'0\" wearing size L",
+    rating: 5.0,
+    reviewCount: 18,
+    images: [
+      "/media/cord.3.webp",
+      "/media/cord.3.1.jpg",
+      "/media/cord.3.2 (2).webp",
+      "/media/cord.3.3.webp",
+      "/media/cord.3.4.webp",
+      "/media/cord.3.5.webp",
+    ],
+    sizes: [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    description: "Signature classic old-money aesthetic striped co-ord set with refined tailored finish.",
+    productInfo: [
+      "Material: 100% Breathable Linen Cotton",
+      "Fit: Tailored Fit",
+      "Set Includes: Shirt & Matching Trousers"
+    ],
+    shippingInfo: "Dispatched within 24 hours.",
+    manufacturer: "Artemis Fine Line Apparel Pvt Ltd",
+    name: "Old Money Striped Linen Co-Ord Set",
+    primaryImage: "/media/cord.3.webp",
+    secondaryImage: "/media/cord.3.1.jpg",
+    badge: "20% OFF"
+  },
+
+  {
+    "id": "cord.4",
+    "title": "Classic Navy White Striped Shirt",
+    "category": "co-ord-sets",
+    "price": 2699,
+    "mrp": 2999,
+    "discountPercent": 10.00,
+    "discountBadge": "10% OFF",
+    "tagBadge": "NEW ARRIVAL",
+    "isEmbroidery": true,
+    "section": "NEW ARRIVALS",
+    "modelInfo": "Height 6'0\" wearing size L",
+    "rating": 4.9,
+    "reviewCount": 15,
+    "images": [
+      "/media/cord.4.webp",
+      "/media/cord.4.1.webp",
+      "/media/cord.4.2.webp",
+      "/media/cord.4.3.webp",
+      "/media/cord.4.4.webp",
+      "/media/cord.4.5.webp",
+      "/media/cord.4.6.webp",
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Classic navy and white stripe design with premium embroidery, perfect for resort wear.",
+    "productInfo": [
+      "Material: 100% Softened Cotton",
+      "Fit: Regular Fit"
+    ],
+    "shippingInfo": "Dispatched within 24 hours.",
+    "manufacturer": "Artemis Fine Line Apparel Pvt Ltd",
+    "name": "Classic Navy White Striped Shirt",
+    "primaryImage": "/media/cord.4.webp",
+    "secondaryImage": "/media/cord.4.1.webp",
+    "badge": "19.47% OFF"
   }
+
 ];

@@ -8,18 +8,21 @@ export const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
   const { showToast } = useToast();
 
+  if (!product) return null;
+
   const handleQuickAdd = (e) => {
     e.preventDefault();
     e.stopPropagation();
     addToCart(product, 'L', 1);
-    showToast(`Added "${product.title.slice(0, 24)}..." to cart`);
   };
 
-  const primaryImage = product.primaryImage || product.images?.[0];
+  const primaryImage = product.primaryImage || product.images?.[0] || '/logo.png';
   const secondaryImage = product.secondaryImage || product.images?.[1] || primaryImage;
+  const price = product.price || 0;
+  const mrp = product.mrp || 0;
 
   return (
-    <div className="group relative bg-[#F9F8F6] flex flex-col w-full transition-all duration-300">
+    <div className="group relative bg-[#F9F8F6] flex flex-col w-full transition-all duration-400">
 
       <Link to={`/product/${product.id}`} className="relative block w-full aspect-[4/5] bg-[#F5F4F0] overflow-hidden group/img cursor-pointer">
 
@@ -76,11 +79,11 @@ export const ProductCard = ({ product }) => {
 
         <div className="flex items-baseline gap-2 text-xs pt-0.5">
           <span className="font-semibold text-[#1C1C1C]">
-            ₹{product.price.toLocaleString('en-IN')}.00
+            ₹{price.toLocaleString('en-IN')}.00
           </span>
-          {product.mrp && (
+          {mrp > 0 && (
             <span className="line-through text-neutral-400 text-[10px]">
-              ₹{product.mrp.toLocaleString('en-IN')}.00
+              ₹{mrp.toLocaleString('en-IN')}.00
             </span>
           )}
           {product.discountPercent && (

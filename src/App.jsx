@@ -11,6 +11,8 @@ import { Footer } from './components/layout/Footer';
 import { WhatsAppButton } from './components/layout/WhatsAppButton';
 import { HomePage } from './pages/HomePage';
 import { ProductDetailsPage } from './pages/ProductDetailsPage';
+import { CategoryPage } from './pages/CategoryPage';
+import { CheckoutPage } from './pages/CheckoutPage';
 
 export function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -33,8 +35,11 @@ export function App() {
             <main className="flex-grow">
               <Routes>
                 <Route path="/" element={<HomePage />} />
+                <Route path="/category" element={<CategoryPage />} />
+                <Route path="/category/:categorySlug" element={<CategoryPage />} />
                 <Route path="/product/:id" element={<ProductDetailsPage />} />
                 <Route path="*" element={<HomePage />} />
+                <Route path="/checkout" element={<CheckoutPage />} />
               </Routes>
             </main>
 

@@ -3,9 +3,9 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Star, ChevronDown, ChevronUp, ShieldCheck, Truck, RefreshCw, Plus, Minus, Ruler } from 'lucide-react';
 import { products } from '../data/products';
 import { reviews as initialReviews } from '../data/reviews';
-import { ProductCard } from '../components/product/ProductCard';
+import { ProductGrid } from '../components/product/ProductGrid';
 import { SizeChartModal } from '../components/modals/SizeChartModal';
-import { ReviewModal } from '../components/modals/ReviewModal';
+import WriteReviewModal from '../components/modals/WriteReviewModal';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 
@@ -34,7 +34,10 @@ export const ProductDetailsPage = () => {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setSelectedImage(product.images[0]);
+    if (product) {
+      const imgs = product.images || [product.primaryImage || '/logo.png'];
+      setSelectedImage(imgs[0]);
+    }
   }, [id, product]);
 
   const toggleAccordion = (key) => {
@@ -42,13 +45,15 @@ export const ProductDetailsPage = () => {
   };
 
   const handleAddToCart = () => {
-    addToCart(product, selectedSize, quantity);
-    showToast(`Added ${quantity}x ${product.title.slice(0, 24)}... (Size ${selectedSize}) to cart`);
+    if (product) addToCart(product, selectedSize, quantity);
   };
 
   const handleBuyNow = () => {
-    addToCart(product, selectedSize, quantity);
-    setIsCartOpen(true);
+    if (product) {
+      addToCart(product, selectedSize, quantity);
+      setIsCartOpen(false);
+      navigate('/checkout');
+    }
   };
 
   const handleAddReview = (newReview) => {
@@ -58,9 +63,12 @@ export const ProductDetailsPage = () => {
   const relatedProducts = products.filter(p => p.id !== product.id).slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-[#F9F8F6] py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+    <div className="min-h-screen bg-[#F9F8F6] py-6 space-y-12">
       
-      {/* Breadcrumb Navigation */}
+      {/* Main Details Container - Original Size */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        {/* Breadcrumb Navigation */}
       <nav className="text-xs text-neutral-500 font-light flex items-center gap-2 tracking-wider">
         <Link to="/" className="hover:text-black transition-colors">Home</Link>
         <span>/</span>
@@ -372,17 +380,15 @@ export const ProductDetailsPage = () => {
 
       </section>
 
-      {/* Related Products Section */}
-      <section className="pt-12 border-t border-[#E5E3DF] space-y-6">
-        <h3 className="font-serif-luxury text-xl sm:text-2xl font-bold tracking-[0.15em] text-[#1C1C1C] uppercase">
+      </div>
+
+      {/* Related Products Section — Matching HomePage Width & Product Cards */}
+      <section className="pt-12 border-t border-[#E5E3DF] space-y-6 px-4 md:px-8 lg:px-12 w-full">
+        <h3 className="font-serif-luxury text-xl sm:text-2xl font-normal tracking-[0.15em] text-[#1C1C1C] uppercase">
           RELATED PRODUCTS
         </h3>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {relatedProducts.map((rel) => (
-            <ProductCard key={rel.id} product={rel} />
-          ))}
-        </div>
+        <ProductGrid products={relatedProducts} />
       </section>
 
       {/* Modals */}
@@ -391,7 +397,7 @@ export const ProductDetailsPage = () => {
         onClose={() => setIsSizeChartOpen(false)}
       />
 
-      <ReviewModal
+      <WriteReviewModal
         isOpen={isReviewModalOpen}
         onClose={() => setIsReviewModalOpen(false)}
         onAddReview={handleAddReview}

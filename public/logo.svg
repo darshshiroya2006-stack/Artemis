@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 70" width="320" height="70">
+  <style>
+    .brand-title {
+      font-family: 'Playfair Display', 'Cormorant Garamond', 'Georgia', serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      fill: #1C1C1C;
+    }
+    .brand-subtitle {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 8.5px;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      fill: #555555;
+    }
+  </style>
+  <text x="50%" y="38" text-anchor="middle" class="brand-title">ARTEMIS</text>
+  <line x1="85" y1="46" x2="235" y2="46" stroke="#C9A962" stroke-width="1" stroke-dasharray="3,3" />
+  <text x="50%" y="58" text-anchor="middle" class="brand-subtitle">THE FINE LINE</text>
+</svg>

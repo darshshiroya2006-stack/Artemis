@@ -4,33 +4,41 @@ const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
-    const saved = localStorage.getItem('hamptons_cart');
-    return saved ? JSON.parse(saved) : [
-      // Default pre-populated items for demo feel
-      {
-        product: {
-          id: "rewind-rhythm-pink",
-          title: "Rewind Rhythm Cotton Regular Fit Pink Striped Embroidered Shirt",
-          price: 1610,
-          mrp: 1999,
-          images: ["https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=800&auto=format&fit=crop"]
-        },
-        size: "L",
-        quantity: 1
-      }
-    ];
+    try {
+      const saved = localStorage.getItem('artemis_cart') || localStorage.getItem('hamptons_cart');
+      return saved ? JSON.parse(saved) : [
+        {
+          product: {
+            id: "rewind-rhythm-pink",
+            title: "Rewind Rhythm Cotton Regular Fit Pink Striped Embroidered Shirt",
+            price: 1610,
+            mrp: 1999,
+            images: ["/media/1d3be6efee0148bd8b21c035238c9a6b.mp4"]
+          },
+          size: "L",
+          quantity: 1
+        }
+      ];
+    } catch {
+      return [];
+    }
   });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem('hamptons_cart', JSON.stringify(cartItems));
+    try {
+      localStorage.setItem('artemis_cart', JSON.stringify(cartItems));
+    } catch (e) {
+      console.error(e);
+    }
   }, [cartItems]);
 
   const addToCart = (product, size = "L", quantity = 1) => {
+    if (!product) return;
     setCartItems(prevItems => {
       const existingIndex = prevItems.findIndex(
-        item => item.product.id === product.id && item.size === size
+        item => item.product?.id === product.id && item.size === size
       );
 
       if (existingIndex > -1) {
@@ -46,7 +54,7 @@ export const CartProvider = ({ children }) => {
 
   const removeFromCart = (productId, size) => {
     setCartItems(prevItems =>
-      prevItems.filter(item => !(item.product.id === productId && item.size === size))
+      prevItems.filter(item => !(item.product?.id === productId && item.size === size))
     );
   };
 
@@ -57,7 +65,7 @@ export const CartProvider = ({ children }) => {
     }
     setCartItems(prevItems =>
       prevItems.map(item =>
-        item.product.id === productId && item.size === size
+        item.product?.id === productId && item.size === size
           ? { ...item, quantity }
           : item
       )
@@ -66,15 +74,18 @@ export const CartProvider = ({ children }) => {
 
   const clearCart = () => {
     setCartItems([]);
+    try {
+      localStorage.removeItem('artemis_cart');
+      localStorage.removeItem('hamptons_cart');
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   // Calculations
-  const totalItemsCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
-  const subtotal = cartItems.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+  const totalItemsCount = cartItems.reduce((acc, item) => acc + (item.quantity || 0), 0);
+  const subtotal = cartItems.reduce((acc, item) => acc + ((item.product?.price || 0) * (item.quantity || 0)), 0);
   
-  // Promotional Multi-Buy Discount Rules:
-  // Buy 2 items -> 15% extra off
-  // Buy 3+ items -> 25% extra off
   let multiBuyDiscountPercent = 0;
   if (totalItemsCount >= 3) {
     multiBuyDiscountPercent = 25;
@@ -84,7 +95,7 @@ export const CartProvider = ({ children }) => {
 
   const multiBuyDiscountAmount = Math.round((subtotal * multiBuyDiscountPercent) / 100);
   const freeShippingThreshold = 1999;
-  const isFreeShipping = subtotal >= freeShippingThreshold;
+  const isFreeShipping = subtotal >= freeShippingThreshold || totalItemsCount > 0;
   const shippingCost = isFreeShipping ? 0 : 99;
   const grandTotal = Math.max(0, subtotal - multiBuyDiscountAmount + shippingCost);
 
@@ -111,4 +122,26 @@ export const CartProvider = ({ children }) => {
   );
 };
 
-export const useCart = () => useContext(CartContext);
+export const useCart = () => {
+  const context = useContext(CartContext);
+  if (!context) {
+    return {
+      cartItems: [],
+      isCartOpen: false,
+      setIsCartOpen: () => {},
+      addToCart: () => {},
+      removeFromCart: () => {},
+      updateQuantity: () => {},
+      clearCart: () => {},
+      totalItemsCount: 0,
+      subtotal: 0,
+      multiBuyDiscountPercent: 0,
+      multiBuyDiscountAmount: 0,
+      isFreeShipping: true,
+      freeShippingThreshold: 1999,
+      shippingCost: 0,
+      grandTotal: 0
+    };
+  }
+  return context;
+};

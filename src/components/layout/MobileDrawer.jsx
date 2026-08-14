@@ -20,7 +20,7 @@ export const MobileDrawer = ({ isOpen, onClose, onOpenSearch }) => {
           {/* Header */}
           <div className="flex items-center justify-between pb-6 border-b border-[#E5E3DF]">
             <div className="flex items-center gap-2">
-              <img src="/logo.png" alt="HAMPTONS" className="h-9 w-auto object-contain" />
+              <img src="/logo.svg" alt="ARTEMIS" className="h-9 w-auto object-contain" />
             </div>
             <button onClick={onClose} className="p-2 hover:opacity-70 text-[#1C1C1C]">
               <X className="w-5 h-5 stroke-[1.5]" />
@@ -41,7 +41,7 @@ export const MobileDrawer = ({ isOpen, onClose, onOpenSearch }) => {
           {/* Navigation Links */}
           <nav className="flex flex-col gap-4 py-2 text-xs font-semibold tracking-[0.2em] uppercase">
             <Link
-              to="/"
+              to="/category/all"
               onClick={onClose}
               className="flex items-center justify-between py-2 border-b border-[#E5E3DF]/60 hover:pl-1 transition-all"
             >
@@ -86,7 +86,7 @@ export const MobileDrawer = ({ isOpen, onClose, onOpenSearch }) => {
             <span>Easy 15-Day Free Returns</span>
           </div>
           <p className="text-[10px] text-neutral-400 font-light pt-2 text-center">
-            © HAMPTONS FINE LINE 2026.
+            © ARTEMIS FINE LINE 2026.
           </p>
         </div>
 

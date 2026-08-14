@@ -2,43 +2,61 @@ export const categories = [
   {
     id: "all",
     name: "ALL PRODUCTS",
-    image: "/media/imgi_706_2J7A0755.jpg",
+    image: "/media/C.1.webp ",
     slug: "all"
   },
   {
     id: "coord",
     name: "CO-ORD SETS",
-    image: "/media/imgi_54_WEBSITECUTOUTFORHamptons06-02-26-26.jpg",
+    image: "/media/C.2.webp",
     slug: "co-ord-sets"
   },
   {
     id: "embroidered",
     name: "EMBROIDERED SHIRTS",
-    image: "/media/imgi_834_CSP04110_7.jpg",
+    image: "/media/C.3.webp",
     slug: "embroidered-shirts"
   },
   {
     id: "bottomwear",
     name: "BOTTOM WEAR",
-    image: "/media/imgi_722_2J7A0647.jpg",
+    image: "/media/C.4.webp",
     slug: "bottom-wear"
   },
   {
     id: "printed",
     name: "PRINTED SHIRTS",
-    image: "/media/imgi_802_CSP05380_7.jpg",
+    image: "/media/C.5.webp",
     slug: "printed-shirts"
   },
   {
     id: "halfsleeves",
     name: "CLASSIC HALF SLEEVES",
-    image: "/media/imgi_786_1_b2afe936-09b8-45c9-ad8f-4c278685f89a.jpg",
+    image: "/media/C.6.webp",
     slug: "classic-half-sleeves"
   },
   {
     id: "essentials",
     name: "WARDROBE ESSENTIALS",
-    image: "/media/imgi_866_CSP05640_7.jpg",
+    image: "/media/C.7.webp",
     slug: "wardrobe-essentials"
-  }
+  },
+  {
+    id: "8",
+    name: "STRIPES AND CHECKERED",
+    image: "/media/C.8.webp",
+    slug: "stripes-and-checkered"
+  },
+  {
+    id: "9",
+    name: "OLD MONEY POLOS",
+    image: "/media/C.9.webp",
+    slug: "old-money-polos"
+  },
+  {
+    id: "10",
+    name: "ALL TIME FAVOURITES",
+    image: "/media/C.10.webp",
+    slug: "all-time-favourites"
+  },
 ];

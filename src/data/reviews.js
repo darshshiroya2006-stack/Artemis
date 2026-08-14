@@ -5,7 +5,7 @@ export const reviews = [
     verified: true,
     rating: 5,
     date: "2 weeks ago",
-    comment: "The shirt container fulfilled my expectations. The fabric feels luxurious, the stitching is fine, and the colors are amazing and fit me perfectly. Impressed by the quality and will definitely be ordering more from Hamptons!",
+    comment: "The shirt container fulfilled my expectations. The fabric feels luxurious, the stitching is fine, and the colors are amazing and fit me perfectly. Impressed by the quality and will definitely be ordering more from Artemis!",
     photo: "/media/imgi_78_BD0A2145.jpg"
   },
   {
@@ -14,7 +14,7 @@ export const reviews = [
     verified: true,
     rating: 5,
     date: "1 month ago",
-    comment: "With other brands for size XL, books standardly look small on me... But with Hamptons, XL fit is lightweight, breathable & looks very good. So soft on the skin!",
+    comment: "With other brands for size XL, books standardly look small on me... But with Artemis, XL fit is lightweight, breathable & looks very good. So soft on the skin!",
     photo: "/media/imgi_55_BD0A0638.jpg"
   },
   {
@@ -23,7 +23,7 @@ export const reviews = [
     verified: true,
     rating: 5,
     date: "3 weeks ago",
-    comment: "The product was exactly the thing I expected. I got a lot of compliments when I wore this shirt from Hamptons. Really satisfied with their services.",
+    comment: "The product was exactly the thing I expected. I got a lot of compliments when I wore this shirt from Artemis. Really satisfied with their services.",
     photo: "/media/imgi_746_2J7A1113.jpg"
   },
   {
@@ -50,7 +50,7 @@ export const reviews = [
     verified: true,
     rating: 5,
     date: "2 weeks ago",
-    comment: "Premium quality embroidery and the fit is perfect. Hamptons has become my favourite brand for resort wear.",
+    comment: "Premium quality embroidery and the fit is perfect. Artemis has become my favourite brand for resort wear.",
     photo: "/media/imgi_826_hampt_318.jpg"
   }
 ];

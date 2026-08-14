@@ -51,7 +51,7 @@ export const ReviewModal = ({ isOpen, onClose, onAddReview }) => {
             <h3 className="font-serif-luxury text-lg font-bold tracking-[0.15em] text-[#1C1C1C] uppercase">
               WRITE A VERIFIED REVIEW
             </h3>
-            <p className="text-xs text-neutral-500 font-light">Share your style feedback with Hamptons community</p>
+            <p className="text-xs text-neutral-500 font-light">Share your style feedback with Artemis community</p>
           </div>
           <button onClick={onClose} className="p-1 text-neutral-500 hover:text-black">
             <X className="w-5 h-5" />

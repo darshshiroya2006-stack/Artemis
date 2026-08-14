@@ -10,7 +10,7 @@ export const Footer = () => {
   const handleSubscribe = (e) => {
     e.preventDefault();
     if (email) {
-      showToast('Thank you for subscribing to Hamptons VIP newsletter!');
+      showToast('Thank you for subscribing to Artemis VIP newsletter!');
       setEmail('');
     }
   };
@@ -124,9 +124,9 @@ export const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500 font-light">
-          <p>© 2026 HAMPTONS FINE LINE. ALL RIGHTS RESERVED.</p>
+          <p>© 2026 ARTEMIS FINE LINE. ALL RIGHTS RESERVED.</p>
           <div className="flex items-center gap-6">
-            <span>Powered by Hamptons E-Commerce</span>
+            <span>Powered by Artemis E-Commerce</span>
             <span className="flex items-center gap-1.5 text-neutral-400">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
               256-Bit SSL Encrypted

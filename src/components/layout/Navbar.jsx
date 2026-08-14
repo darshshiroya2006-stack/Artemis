@@ -31,8 +31,8 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
         <div className="flex items-center gap-3">
           <Link to="/" className="flex items-center gap-3 group py-1">
             <img
-              src="/logo.png"
-              alt="HAMPTONS"
+              src="/logo.svg"
+              alt="ARTEMIS"
               className="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform"
             />
           </Link>
@@ -40,7 +40,7 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
 
         <nav className="hidden lg:flex items-center gap-8 text-xs font-medium tracking-[0.18em] text-[#1C1C1C]/90">
           <Link
-            to="/#shop"
+            to="/category/all"
             className="hover:text-black hover:underline underline-offset-8 decoration-1 transition-all"
           >
             SHOP BY COLLECTION
