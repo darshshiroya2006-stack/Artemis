@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { api } from '../services/api';
+import { useToast } from './ToastContext';
 
 const CartContext = createContext();
 
@@ -13,7 +15,7 @@ export const CartProvider = ({ children }) => {
             title: "Rewind Rhythm Cotton Regular Fit Pink Striped Embroidered Shirt",
             price: 1610,
             mrp: 1999,
-            images: ["/media/1d3be6efee0148bd8b21c035238c9a6b.mp4"]
+            images: ["/assets/products/rewind-rhythm-pink-primary.jpg"]
           },
           size: "L",
           quantity: 1
@@ -25,20 +27,23 @@ export const CartProvider = ({ children }) => {
   });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isPatching, setIsPatching] = useState(false);
+  const { showToast } = useToast();
 
+  // Persist cart to LocalStorage
   useEffect(() => {
     try {
       localStorage.setItem('artemis_cart', JSON.stringify(cartItems));
     } catch (e) {
-      console.error(e);
+      console.error('Error saving cart to localStorage:', e);
     }
   }, [cartItems]);
 
-  const addToCart = (product, size = "L", quantity = 1) => {
+  const addToCart = useCallback((product, size = "L", quantity = 1) => {
     if (!product) return;
-    setCartItems(prevItems => {
+    setCartItems((prevItems) => {
       const existingIndex = prevItems.findIndex(
-        item => item.product?.id === product.id && item.size === size
+        (item) => item.product?.id === product.id && item.size === size
       );
 
       if (existingIndex > -1) {
@@ -50,29 +55,63 @@ export const CartProvider = ({ children }) => {
       }
     });
     setIsCartOpen(true);
-  };
-
-  const removeFromCart = (productId, size) => {
-    setCartItems(prevItems =>
-      prevItems.filter(item => !(item.product?.id === productId && item.size === size))
-    );
-  };
-
-  const updateQuantity = (productId, size, quantity) => {
-    if (quantity <= 0) {
-      removeFromCart(productId, size);
-      return;
+    if (showToast) {
+      showToast(`Added ${product.title?.slice(0, 24)}... (${size}) to bag`, 'success');
     }
-    setCartItems(prevItems =>
-      prevItems.map(item =>
-        item.product?.id === productId && item.size === size
-          ? { ...item, quantity }
-          : item
-      )
-    );
-  };
+  }, [showToast]);
 
-  const clearCart = () => {
+  const removeFromCart = useCallback((productId, size) => {
+    setCartItems((prevItems) =>
+      prevItems.filter((item) => !(item.product?.id === productId && item.size === size))
+    );
+    if (showToast) {
+      showToast('Item removed from cart', 'info');
+    }
+  }, [showToast]);
+
+  // ARCHITECTURAL PATTERN 1: ASYNC OPTIMISTIC PATCH QUANTITY WITH ROLLBACK
+  const updateQuantity = useCallback(async (productId, size, quantity) => {
+    // 1. Capture snapshot for optimistic rollback
+    const previousSnapshot = [...cartItems];
+
+    // 2. Perform instant optimistic UI update
+    if (quantity <= 0) {
+      setCartItems((prev) =>
+        prev.filter((item) => !(item.product?.id === productId && item.size === size))
+      );
+    } else {
+      setCartItems((prev) =>
+        prev.map((item) =>
+          item.product?.id === productId && item.size === size
+            ? { ...item, quantity }
+            : item
+        )
+      );
+    }
+
+    setIsPatching(true);
+
+    try {
+      // 3. Dispatch simulated/real HTTP PATCH request via Axios client
+      // Emulating network latency of 180ms
+      await new Promise((resolve) => setTimeout(resolve, 180));
+
+      // In live production backend:
+      // await api.patch('/cart/items', { productId, size, quantity });
+
+    } catch (error) {
+      console.error('Cart PATCH failed, initiating rollback:', error);
+      // 4. Rollback state to snapshot
+      setCartItems(previousSnapshot);
+      if (showToast) {
+        showToast('Network error: Could not update quantity. Restored cart.', 'error');
+      }
+    } finally {
+      setIsPatching(false);
+    }
+  }, [cartItems, showToast]);
+
+  const clearCart = useCallback(() => {
     setCartItems([]);
     try {
       localStorage.removeItem('artemis_cart');
@@ -80,7 +119,7 @@ export const CartProvider = ({ children }) => {
     } catch (e) {
       console.error(e);
     }
-  };
+  }, []);
 
   // Calculations
   const totalItemsCount = cartItems.reduce((acc, item) => acc + (item.quantity || 0), 0);
@@ -100,23 +139,26 @@ export const CartProvider = ({ children }) => {
   const grandTotal = Math.max(0, subtotal - multiBuyDiscountAmount + shippingCost);
 
   return (
-    <CartContext.Provider value={{
-      cartItems,
-      isCartOpen,
-      setIsCartOpen,
-      addToCart,
-      removeFromCart,
-      updateQuantity,
-      clearCart,
-      totalItemsCount,
-      subtotal,
-      multiBuyDiscountPercent,
-      multiBuyDiscountAmount,
-      isFreeShipping,
-      freeShippingThreshold,
-      shippingCost,
-      grandTotal
-    }}>
+    <CartContext.Provider
+      value={{
+        cartItems,
+        isCartOpen,
+        setIsCartOpen,
+        isPatching,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        clearCart,
+        totalItemsCount,
+        subtotal,
+        multiBuyDiscountPercent,
+        multiBuyDiscountAmount,
+        isFreeShipping,
+        freeShippingThreshold,
+        shippingCost,
+        grandTotal,
+      }}
+    >
       {children}
     </CartContext.Provider>
   );
@@ -129,6 +171,7 @@ export const useCart = () => {
       cartItems: [],
       isCartOpen: false,
       setIsCartOpen: () => {},
+      isPatching: false,
       addToCart: () => {},
       removeFromCart: () => {},
       updateQuantity: () => {},

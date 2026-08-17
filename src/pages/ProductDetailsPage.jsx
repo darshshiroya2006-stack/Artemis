@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { Star, ChevronDown, ChevronUp, ShieldCheck, Truck, RefreshCw, Plus, Minus, Ruler, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Star, Trash2, ChevronDown, ChevronUp, ShieldCheck, Truck, RefreshCw, Plus, Minus, Ruler, ChevronLeft, ChevronRight } from 'lucide-react';
 import { products } from '../data/products';
 import { reviews as initialReviews } from '../data/reviews';
 import { ProductGrid } from '../components/product/ProductGrid';
@@ -8,21 +8,27 @@ import { SizeChartModal } from '../components/modals/SizeChartModal';
 import WriteReviewModal from '../components/modals/WriteReviewModal';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
+import { useAuth } from '../context/AuthContext';
+import { useProduct, useProducts } from '../hooks/useProducts';
+import { reviewService } from '../services/reviewService';
 
 export const ProductDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart, setIsCartOpen } = useCart();
   const { showToast } = useToast();
+  const { isAuthenticated, openAuthModal, user } = useAuth();
 
-  const product = products.find(p => p.id === id) || products[0];
+  // TanStack React Query Integration
+  const { data: product = products[0] } = useProduct(id);
+  const { data: allProducts = products } = useProducts();
 
   const images = product?.images && product.images.length > 0
     ? product.images
     : [product?.primaryImage || '/logo.png'];
 
   const [selectedImage, setSelectedImage] = useState(images[0]);
-  const [selectedSize, setSelectedSize] = useState('L');
+  const [selectedSize, setSelectedSize] = useState(product?.sizes?.[0] || 'L');
   const [quantity, setQuantity] = useState(1);
   const [isSizeChartOpen, setIsSizeChartOpen] = useState(false);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
@@ -45,8 +51,24 @@ export const ProductDetailsPage = () => {
     if (product) {
       const imgs = product.images && product.images.length > 0 ? product.images : [product.primaryImage || '/logo.png'];
       setSelectedImage(imgs[0]);
+      if (product.sizes && product.sizes.length > 0) {
+        setSelectedSize(product.sizes[0]);
+      }
     }
   }, [id, product]);
+
+  // Load persistent reviews from Service Layer on mount
+  useEffect(() => {
+    const loadReviews = async () => {
+      try {
+        const stored = await reviewService.getReviews(initialReviews);
+        setCustomerReviews(stored);
+      } catch (err) {
+        console.error('Failed to load reviews from service:', err);
+      }
+    };
+    loadReviews();
+  }, []);
 
   const currentIndex = images.indexOf(selectedImage) !== -1 ? images.indexOf(selectedImage) : 0;
 
@@ -96,10 +118,35 @@ export const ProductDetailsPage = () => {
   };
 
   const handleAddReview = (newReview) => {
-    setCustomerReviews([newReview, ...customerReviews]);
+    setCustomerReviews((prev) => [newReview, ...prev]);
   };
 
-  const relatedProducts = products.filter(p => p.id !== product.id).slice(0, 4);
+  const handleOpenReviewModal = () => {
+    if (!isAuthenticated) {
+      openAuthModal(() => {
+        setIsReviewModalOpen(true);
+      });
+    } else {
+      setIsReviewModalOpen(true);
+    }
+  };
+
+  const relatedProducts = (allProducts || []).filter(p => p.id !== product?.id).slice(0, 4);
+
+  const handleDeleteReview = async (idToDelete) => {
+    if (!window.confirm("Are you sure you want to remove this verified review?")) return;
+
+    try {
+      // 1. Delete from Service Layer (LocalStorage + Network Delay)
+      await reviewService.deleteReview(idToDelete);
+
+      // 2. Update React State
+      setCustomerReviews((prev) => prev.filter((item) => item.id !== idToDelete));
+      showToast("Review removed successfully", "info");
+    } catch (err) {
+      showToast(err.message || "Error deleting review", "error");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#F9F8F6] py-3 sm:py-6 pb-24 lg:pb-12 space-y-8 sm:space-y-12">
@@ -249,7 +296,7 @@ export const ProductDetailsPage = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {product.sizes.map((s) => (
+                {(product.sizes || []).map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -357,7 +404,7 @@ export const ProductDetailsPage = () => {
                   <span>PRODUCT INFO</span>
                   {openAccordions.info ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
-                {openAccordions.info && (
+                {openAccordions.info && product.productInfo && (
                   <ul className="mt-2.5 space-y-1.5 text-xs text-neutral-600 font-light list-disc list-inside animate-fade-in">
                     {product.productInfo.map((info, idx) => (
                       <li key={idx}>{info}</li>
@@ -432,7 +479,7 @@ export const ProductDetailsPage = () => {
             </h2>
             <button
               type="button"
-              onClick={() => setIsReviewModalOpen(true)}
+              onClick={handleOpenReviewModal}
               className="text-xs text-neutral-500 underline underline-offset-4 hover:text-[#1C1C1C] transition-colors cursor-pointer"
             >
               Write a review
@@ -451,8 +498,18 @@ export const ProductDetailsPage = () => {
                 )}
                 <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#1C1C1C] truncate">{rev.author}</span>
-                    <span className="text-[10px] text-neutral-400">{rev.date || 'Verified Buyer'}</span>
+                    <div className="flex items-center gap-2">
+                       <span className="text-xs font-semibold text-[#1C1C1C] truncate">{rev.author}</span>
+                      <span className="text-[10px] text-neutral-400">{rev.date || 'Verified Buyer'}</span>
+                     </div>
+                     <button
+                      type="button"
+                      onClick={() => handleDeleteReview(rev.id)}
+                      className="text-neutral-400 hover:text-red-600 transition-colors p-1"
+                      title="Delete review"
+                     >
+                      <Trash2 className="w-3.5 h-3.5" />
+                     </button>
                   </div>
                   <div className="flex items-center gap-0.5 text-amber-500">
                     {[...Array(5)].map((_, i) => (

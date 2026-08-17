@@ -88,3 +88,20 @@ body {
 .animate-fade-in {
   animation: fadeIn 0.4s ease-out forwards;
 }
+
+
+#nprogress .bar {
+  background: #1C1C1C !important;
+  height: 3px !important;
+  z-index: 99999 !important;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px #1C1C1C, 0 0 5px #1C1C1C !important;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronRight, ShieldCheck, Truck, Lock, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ChevronRight, ShieldCheck, Truck, Lock, ArrowLeft, CheckCircle2, Package } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { orderService } from '../services/orderService';
 
 export const CheckoutPage = () => {
   const navigate = useNavigate();
   const { cartItems = [], clearCart } = useCart() || {};
+  const { user, isAuthenticated, openAuthModal } = useAuth();
+  const [placedOrder, setPlacedOrder] = useState(null);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -66,27 +70,67 @@ export const CheckoutPage = () => {
     }
   };
 
-  const handleSubmitOrder = (e) => {
+  const handleSubmitOrder = async (e) => {
     e.preventDefault();
-    setIsOrdered(true);
-    if (typeof clearCart === 'function') clearCart();
+    try {
+      const orderPayload = {
+        paymentMethod: formData.paymentMethod,
+        subtotal,
+        discount: totalDiscount,
+        shippingFee,
+        total: finalTotal,
+        items: cartItems,
+        shippingAddress: {
+          name: `${formData.firstName} ${formData.lastName}`.trim() || user?.name || 'Valued Patron',
+          address: `${formData.address} ${formData.apartment ? ', ' + formData.apartment : ''}`,
+          city: formData.city,
+          state: formData.state,
+          pincode: formData.pincode,
+          phone: formData.phone || formData.emailOrPhone,
+        },
+      };
+
+      const created = await orderService.createOrder(orderPayload);
+      setPlacedOrder(created);
+      setIsOrdered(true);
+      if (typeof clearCart === 'function') clearCart();
+    } catch (err) {
+      console.error('Order placement failed:', err);
+      setIsOrdered(true);
+      if (typeof clearCart === 'function') clearCart();
+    }
   };
 
   if (isOrdered) {
     return (
       <div className="min-h-screen bg-[#F9F8F6] flex items-center justify-center p-4">
-        <div className="bg-white p-8 md:p-12 max-w-lg w-full text-center border border-[#E8E6E1] shadow-sm space-y-4">
+        <div className="bg-white p-8 md:p-12 max-w-lg w-full text-center border border-[#E8E6E1] shadow-xl space-y-5 rounded-xs animate-fade-in">
           <CheckCircle2 className="w-16 h-16 text-[#0A700A] mx-auto animate-bounce" />
-          <h2 className="font-serif-luxury text-2xl md:text-3xl text-neutral-900">Thank You For Your Order!</h2>
-          <p className="text-xs md:text-sm text-neutral-600">
-            Your order has been placed successfully. A confirmation email with tracking details has been sent.
+          <div className="space-y-1">
+            <span className="text-[10px] tracking-[0.2em] font-semibold text-neutral-400 uppercase">
+              Order Confirmed {placedOrder?.id ? `• #${placedOrder.id}` : ''}
+            </span>
+            <h2 className="font-serif-luxury text-2xl md:text-3xl text-neutral-900 uppercase tracking-wide">
+              Thank You For Your Patronage
+            </h2>
+          </div>
+          <p className="text-xs text-neutral-600 font-light leading-relaxed">
+            Your luxury order has been received. Our artisans are curating your garments. A confirmation with tracking details has been dispatched.
           </p>
-          <div className="pt-4">
+
+          <div className="pt-3 space-y-2.5">
+            <button
+              onClick={() => navigate('/my-orders')}
+              className="w-full py-3.5 bg-[#1C1C1C] text-white text-xs font-bold tracking-[0.2em] uppercase hover:bg-black transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Package className="w-4 h-4" />
+              <span>View Order in My Orders</span>
+            </button>
             <button
               onClick={() => navigate('/')}
-              className="w-full py-3.5 bg-[#1C1C1C] text-white text-xs font-semibold tracking-[0.2em] uppercase hover:bg-black transition-colors"
+              className="w-full py-3 bg-white border border-[#D5D1C7] text-[#1C1C1C] text-xs font-semibold tracking-[0.18em] uppercase hover:bg-neutral-50 transition-colors cursor-pointer"
             >
-              CONTINUE SHOPPING
+              Continue Browsing Collection
             </button>
           </div>
         </div>
@@ -129,13 +173,26 @@ export const CheckoutPage = () => {
                   <h3 className="text-xs font-bold tracking-[0.15em] uppercase text-neutral-900">
                     Contact Information
                   </h3>
+                  {!isAuthenticated ? (
+                    <button
+                      type="button"
+                      onClick={() => openAuthModal()}
+                      className="text-[11px] text-neutral-500 underline underline-offset-4 hover:text-black cursor-pointer"
+                    >
+                      Already a Patron? Sign In
+                    </button>
+                  ) : (
+                    <span className="text-[11px] font-semibold text-[#0A700A]">
+                      ✓ Logged in as {user?.name}
+                    </span>
+                  )}
                 </div>
                 <input
                   type="text"
                   name="emailOrPhone"
                   required
                   placeholder="Email or Mobile phone number"
-                  value={formData.emailOrPhone}
+                  value={formData.emailOrPhone || user?.email || ''}
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 bg-[#FAF9F6] border border-[#D5D1C7] text-xs focus:outline-none focus:border-black transition-colors"
                 />

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Star, Upload, CheckCircle2 } from 'lucide-react';
+import { X, Star, Upload, CheckCircle2, Loader2, Verified} from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 
 export const ReviewModal = ({ isOpen, onClose, onAddReview }) => {
@@ -12,28 +12,92 @@ export const ReviewModal = ({ isOpen, onClose, onAddReview }) => {
   const { showToast } = useToast();
 
   if (!isOpen) return null;
+  
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name || !comment) {
-      showToast('Please provide your name and review comment', 'error');
+    if (!name || !comment){
+      showToast('please provide your name and review comment', 'error');
       return;
     }
+    try{
+        setIsSubmitting(true);
 
-    const newRev = {
-      id: `rev-${Date.now()}`,
-      author: name,
-      verified: true,
-      rating,
-      date: 'Just now',
-      comment,
-      photo: photoUrl || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop'
+        const payload = {
+          name: name,
+          email: email,
+          body: comment,
+          rating: rating,
+          image: photoUrl || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop'
+        };
+
+        const response = await fetch('https://jsonplaceholder.typicode.com/comments', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if(response.ok){
+          throw new Error('Failed to submit review');
+        }
+
+        constserverData = await response.json();
+
+        const newRev = {
+          id:`rev-${serverData.id || Data.now()}`,
+          auther:name,
+          Verified: true,
+          rating,
+          data:'Just now',
+          comment,
+          photo: payload.photo
+        };
+        onAddReview(newRev);
+        showToast('Review submitted successfully', 'success');
+        //clear from
+        setName('');
+        setEmail('');
+        setComment('');
+        setPhotoUrl('');
+        onClose();
+
+      }catch (error){
+        showToast(error.message ||'Failed to submit review', 'error');
+        
+      }finally{
+        setIsSubmitting(false);
+      }
+
+      const handledeletereview = async(idToDelete)=>{
+
+        if(!window.confirem('are you sure you want to delete this review?'))return;
+        
+        try{
+          const response = await fetch('https://jsonplaceholder.typicode.com/comments/${idToDelete}',{
+            method:"DELETE",
+          });
+
+          if(response.ok){
+            throw new Error('Failed to delete review');
+          }
+
+          setReviews((prevReview)=>
+            prevReview.filter((item)=>item.id !== idToDelete));
+          
+          alert(`Review with ID ${idToDelete} has been deleted`);
+          
+        }catch(err){
+          alert("Failed to delete Review");
+        }
+        
     };
-
-    onAddReview(newRev);
-    showToast('Thank you! Your verified review has been published.', 'success');
-    onClose();
-  };
+        
+   
+    
+   
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -136,14 +200,40 @@ export const ReviewModal = ({ isOpen, onClose, onAddReview }) => {
 
           {/* Submit CTA */}
           <div className="pt-3">
-            <button
-              type="submit"
-              className="w-full py-3 bg-[#1C1C1C] text-white text-xs font-semibold tracking-[0.2em] uppercase hover:bg-black transition-colors"
-            >
-              SUBMIT VERIFIED REVIEW
-            </button>
+           <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full py-3 bg-[#1C1C1C] text-white text-xs font-semibold tracking-[0.2em] uppercase hover:bg-black transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+           >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>SAVING TO SERVER...</span>
+              </>
+            ) : (
+            <span>SUBMIT VERIFIED REVIEW</span>
+            )}
+           </button>
           </div>
 
+         {/* રિવ્યૂ કાર્ડની અંદર */}
+<div key={review.id} className="relative p-4 bg-white border border-[#E5E3DF]">
+  <div className="flex justify-between items-start">
+    <div>
+      <h4 className="font-semibold text-xs text-[#1C1C1C]">{review.author || review.name}</h4>
+      <p className="text-xs text-neutral-600 mt-1">{review.comment || review.body}</p>
+    </div>
+
+    {/* 🗑️ DELETE BUTTON */}
+    <button
+      onClick={() => handleDeleteReview(review.id)}
+      className="text-neutral-400 hover:text-red-600 p-1 text-xs transition-colors"
+      title="Delete Review"
+    >
+      🗑️
+    </button>
+  </div>
+</div>    
         </form>
 
       </div>

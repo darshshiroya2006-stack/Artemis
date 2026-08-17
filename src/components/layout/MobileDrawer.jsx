@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { X, ChevronRight, ShoppingBag, User, Search, RefreshCw, ShieldCheck } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 export const MobileDrawer = ({ isOpen, onClose, onOpenSearch }) => {
+  const { openAuthModal, isAuthenticated, user } = useAuth();
   if (!isOpen) return null;
 
   return (
@@ -65,6 +67,14 @@ export const MobileDrawer = ({ isOpen, onClose, onOpenSearch }) => {
               <ChevronRight className="w-4 h-4 text-neutral-400" />
             </Link>
             <Link
+              to="/my-orders"
+              onClick={onClose}
+              className="flex items-center justify-between py-2 border-b border-[#E5E3DF]/60 hover:pl-1 transition-all"
+            >
+              <span>MY ORDERS</span>
+              <ChevronRight className="w-4 h-4 text-neutral-400" />
+            </Link>
+            <Link
               to="/"
               onClick={onClose}
               className="flex items-center justify-between py-2 border-b border-[#E5E3DF]/60 hover:pl-1 transition-all text-neutral-900"
@@ -72,6 +82,20 @@ export const MobileDrawer = ({ isOpen, onClose, onOpenSearch }) => {
               <span className="font-serif-luxury normal-case text-base italic font-medium">The Fine Line</span>
               <ChevronRight className="w-4 h-4 text-neutral-400" />
             </Link>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                openAuthModal();
+              }}
+              className="flex items-center justify-between py-2 border-b border-[#E5E3DF]/60 hover:pl-1 transition-all text-left uppercase text-xs font-semibold tracking-[0.2em] cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <User className="w-4 h-4 text-neutral-500" />
+                <span>{isAuthenticated ? `${user?.name} (Account)` : 'Patron Sign In'}</span>
+              </span>
+              <ChevronRight className="w-4 h-4 text-neutral-400" />
+            </button>
           </nav>
         </div>
 

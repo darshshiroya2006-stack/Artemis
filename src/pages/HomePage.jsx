@@ -7,7 +7,8 @@ import { ProductGrid } from '../components/product/ProductGrid';
 import { FeatureBanner } from '../components/home/FeatureBanner';
 import { MarqueeBanner } from '../components/home/MarqueeBanner';
 import { TrustBadges } from '../components/home/TrustBadges';
-import { products } from '../data/products';
+import { products as fallbackProducts } from '../data/products';
+import { useProducts } from '../hooks/useProducts';
 import { ArrowRight } from 'lucide-react';
 import { MostLovedStyle } from '../components/home/MostLovedStyle';
 
@@ -15,6 +16,7 @@ const sectionClass = 'py-12 w-full px-4 md:px-8 lg:px-12 space-y-6';
 
 export const HomePage = () => {
   const navigate = useNavigate();
+  const { data: products = fallbackProducts } = useProducts();
 
   const handleSelectCategory = (catSlug) => {
     navigate(`/category/${catSlug}`);
@@ -74,6 +76,7 @@ export const HomePage = () => {
         </div>
 
         <ProductGrid products={newArrivals} limit={4} />
+        
       </section>
 
       <MarqueeBanner />
@@ -108,6 +111,7 @@ export const HomePage = () => {
         <ProductGrid products={mostLoved} limit={4} />
       </section>
       <MostLovedStyle />
+      
       <TrustBadges />
       
     </div>

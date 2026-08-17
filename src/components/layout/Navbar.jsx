@@ -2,9 +2,11 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, User, ShoppingBag, Menu } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
 
 export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
   const { totalItemsCount, setIsCartOpen } = useCart();
+  const { openAuthModal, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
 
   return (
@@ -55,6 +57,12 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
             NEW ARRIVALS
           </Link>
           <Link
+            to="/my-orders"
+            className="hover:text-black hover:underline underline-offset-8 decoration-1 transition-all"
+          >
+            MY ORDERS
+          </Link>
+          <Link
             to="/#returns"
             className="hover:text-black hover:underline underline-offset-8 decoration-1 transition-all"
           >
@@ -79,11 +87,17 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
           </button>
 
           <button
-            onClick={() => navigate('/#account')}
-            className="hidden sm:block text-[#1C1C1C] hover:opacity-75 transition-opacity cursor-pointer"
+            onClick={() => openAuthModal()}
+            className="hidden sm:flex items-center gap-2 text-[#1C1C1C] hover:opacity-75 transition-opacity cursor-pointer"
             aria-label="Account profile"
           >
-            <User className="w-5 h-5 stroke-[1.5]" />
+            {isAuthenticated ? (
+              <div className="w-6 h-6 rounded-full bg-[#1C1C1C] text-white text-[10px] flex items-center justify-center font-bold">
+                {user?.name?.charAt(0) || 'A'}
+              </div>
+            ) : (
+              <User className="w-5 h-5 stroke-[1.5]" />
+            )}
           </button>
 
           <button
