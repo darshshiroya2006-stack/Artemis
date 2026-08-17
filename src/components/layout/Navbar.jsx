@@ -9,26 +9,28 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
 
   return (
     <header className="sticky top-0 z-50 bg-[#F9F8F6] border-b border-[#E8E6E1] shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 relative flex items-center justify-between gap-4">
 
-        <div className="flex items-center gap-3 lg:hidden">
+        {/* Mobile Left: Menu & Search */}
+        <div className="flex items-center gap-3 lg:hidden z-10">
           <button
             onClick={onToggleMobileMenu}
-            className="p-2 text-[#1C1C1C] hover:opacity-75 transition-opacity focus:outline-none"
+            className="p-2 text-[#1C1C1C] hover:opacity-75 transition-opacity focus:outline-none cursor-pointer"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5 stroke-[1.5]" />
           </button>
           <button
             onClick={onOpenSearch}
-            className="p-2 text-[#1C1C1C] hover:opacity-75 transition-opacity"
+            className="p-2 text-[#1C1C1C] hover:opacity-75 transition-opacity cursor-pointer"
             aria-label="Search"
           >
             <Search className="w-5 h-5 stroke-[1.5]" />
           </button>
         </div>
 
-        <div className="flex items-center gap-3">
+        {/* Logo: Centered on mobile via absolute, static on desktop */}
+        <div className="absolute lg:static left-1/2 lg:left-auto top-1/2 lg:top-auto -translate-x-1/2 lg:translate-x-0 -translate-y-1/2 lg:translate-y-0 flex items-center gap-3 z-10 pointer-events-auto">
           <Link to="/" className="flex items-center gap-3 group py-1">
             <img
               src="/logo.svg"
@@ -38,6 +40,7 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
           </Link>
         </div>
 
+        {/* Desktop Nav Links */}
         <nav className="hidden lg:flex items-center gap-8 text-xs font-medium tracking-[0.18em] text-[#1C1C1C]/90">
           <Link
             to="/category/all"
@@ -65,10 +68,11 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-4 sm:gap-6">
+        {/* Right Action Icons */}
+        <div className="flex items-center gap-4 sm:gap-6 z-10">
           <button
             onClick={onOpenSearch}
-            className="hidden lg:block text-[#1C1C1C] hover:opacity-75 transition-opacity"
+            className="hidden lg:block text-[#1C1C1C] hover:opacity-75 transition-opacity cursor-pointer"
             aria-label="Search products"
           >
             <Search className="w-5 h-5 stroke-[1.5]" />
@@ -76,7 +80,7 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
 
           <button
             onClick={() => navigate('/#account')}
-            className="hidden sm:block text-[#1C1C1C] hover:opacity-75 transition-opacity"
+            className="hidden sm:block text-[#1C1C1C] hover:opacity-75 transition-opacity cursor-pointer"
             aria-label="Account profile"
           >
             <User className="w-5 h-5 stroke-[1.5]" />
@@ -84,7 +88,7 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
 
           <button
             onClick={() => setIsCartOpen(true)}
-            className="relative text-[#1C1C1C] hover:opacity-75 transition-opacity p-1"
+            className="relative text-[#1C1C1C] hover:opacity-75 transition-opacity p-1 cursor-pointer"
             aria-label="Shopping Cart"
           >
             <ShoppingBag className="w-5.5 h-5.5 stroke-[1.5]" />
@@ -100,3 +104,6 @@ export const Navbar = ({ onOpenSearch, onToggleMobileMenu }) => {
     </header>
   );
 };
+
+
+

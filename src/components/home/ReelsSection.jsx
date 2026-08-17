@@ -325,20 +325,22 @@ export const ReelsSection = () => {
             ))}
           </div>
 
-          <button
-            onClick={() => scroll('right')}
-            className="absolute right-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white border border-[#E2DFD7] flex items-center justify-center text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-colors shadow-md z-10"
-            aria-label="Next reel"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-
+          {/* Left Arrow Button */}
           <button
             onClick={() => scroll('left')}
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white border border-[#E2DFD7] flex items-center justify-center text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-colors shadow-md z-10 hidden sm:flex"
+            className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#E2DFD7] flex items-center justify-center text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-colors shadow-md z-10 cursor-pointer"
             aria-label="Previous reel"
           >
             <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          {/* Right Arrow Button */}
+          <button
+            onClick={() => scroll('right')}
+            className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#E2DFD7] flex items-center justify-center text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white transition-colors shadow-md z-10 cursor-pointer"
+            aria-label="Next reel"
+          >
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </section>
